@@ -42,9 +42,20 @@ const guessWord = document.getElementById("guess");
 const guessForm = document.getElementById("guessForm");
 const questionElement = document.getElementById("question");
 const message = document.getElementById("message");
+const input = document.getElementById("guess");
 
 // display random question - connect js and html form
 questionElement.textContent = question;
+
+//add event listener to the form 
+// press the button submit -> recieve input
+//  create input=guessWord
+// print guessWord
+guessForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const guessWord = input.value;
+    console.log(guessWord);
+});
 
 //matches
 // output - formating
