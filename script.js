@@ -6,7 +6,7 @@ const questions = [
 ];
 
 // Random question
-
+//
 // Math.floor(Math.random() * number) 
 // get a length of the array questions
 //generate a random index
@@ -25,6 +25,7 @@ const secretWord = questions[randomIndex][1];
 // question - select question 
 //
 // HTML - form 
+//
 // guessWord 
 //guessForm - input 
 //questionElement
@@ -32,6 +33,7 @@ const secretWord = questions[randomIndex][1];
 
 
 // input
+//
 // html <form>
 // get by ID 
 //-  guessWord 
@@ -48,16 +50,32 @@ const input = document.getElementById("guess");
 questionElement.textContent = question;
 
 //add event listener to the form 
+//
 // press the button submit -> recieve input
-//  create input=guessWord
+//  create input=guessWord - convert the word to lowercase
 // print guessWord
+
 guessForm.addEventListener("submit", (event) => {
     event.preventDefault();
-    const guessWord = input.value;
+    const guessWord = input.value.toLowerCase();
     console.log(guessWord);
+
+    //matches
+    //
+    //check the length guessWord for the length
+    // if the guessWord length is != 5  --> show the message word has to be with 5 letters
+    if (guessWord.lenght != 5) {
+        message.textContent = "Please enter a 5-letter word.";
+        return;
+    }
+
 });
 
-//matches
+
+
+
+
+
 // output - formating
 //attempts
 // guess history
