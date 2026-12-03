@@ -62,10 +62,11 @@ guessForm.addEventListener("submit", (event) => {
 
     //check the length guessWord for the length
     // if the guessWord length is != 5  --> show the message word has to be with 5 letters
-    if (guessWord.lenght != 5) {
+    if (guessWord.length != 5) {
         message.textContent = "Please enter a 5-letter word.";
         return;
     }
+    message.textContent = "";
 
     //matches
     // check each letter from secretWord and guessWord 
@@ -96,8 +97,15 @@ guessForm.addEventListener("submit", (event) => {
             result.push("N");
         }
     }
-
-
+    for (let i = 0; i < 5; i++) {
+        if (result[i] === "N") {
+            if (remainingLetters.includes(guessWord[i])) {
+                result[i] = "A";
+                remainingLetters.splice(remainingLetters.indexOf(guessWord[i], 1));
+            }
+        }
+    }
+    console.log(result);
 });
 
 
