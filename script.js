@@ -18,7 +18,34 @@ const secretWord = questions[randomIndex][1];
 
 
 // Game variables
+//
+// questions = all questions - array
+// secretWord = right answer
+// randomIndex - for questions
+// question - select question 
+//
+// HTML - form 
+// guessWord 
+//guessForm - input 
+//questionElement
+// message feedback 
+
+
 // input
+// html <form>
+// get by ID 
+//-  guessWord 
+//- guessForm - input 
+//- questionElement
+// -message feedback 
+const guessWord = document.getElementById("guess");
+const guessForm = document.getElementById("guessForm");
+const questionElement = document.getElementById("question");
+const message = document.getElementById("message");
+
+// display random question - connect js and html form
+questionElement.textContent = question;
+
 //matches
 // output - formating
 //attempts
