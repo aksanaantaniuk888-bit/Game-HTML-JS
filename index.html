@@ -14,9 +14,21 @@
     <main>
         <h1>Wordle Game</h1>
 
+        <form id="guessForm">
+            <fieldset>
+                <legend> Guess the 5-letter word. You have 6 attempts.</legend>
+                <p id="question"> question </p>
+                <label for="guess"> Enter yout guess: </label>
+                <input type="text" id="guess" required>
+                <button type="submit">Submit</button>
+                <p id="message"> </p>
+            </fieldset>
+
+        </form>
     </main>
 
     <script src="script.js"></script>
+
 
 </body>
 
