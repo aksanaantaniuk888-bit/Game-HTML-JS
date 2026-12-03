@@ -60,14 +60,43 @@ guessForm.addEventListener("submit", (event) => {
     const guessWord = input.value.toLowerCase();
     console.log(guessWord);
 
-    //matches
-    //
     //check the length guessWord for the length
     // if the guessWord length is != 5  --> show the message word has to be with 5 letters
     if (guessWord.lenght != 5) {
         message.textContent = "Please enter a 5-letter word.";
         return;
     }
+
+    //matches
+    // check each letter from secretWord and guessWord 
+    // and check for matching
+    // create array with  string letters - split 
+
+    const remainingLetters = secretWord.split("");
+    const result = [];
+
+    //check-loop each letter of guessWord
+    // compare guessWOrd with secretWord[i]
+    // if the letters AND position match -> [letter]
+    // guessWord[i]===secretWord[i]
+    //  [letter] = R_ight
+    // find the matching index in remainingLetters indexOf
+    // cut this letter  - array.splice(startIndex, deleteCount);
+    // remove the matched letter so we don't count it twice
+    // then put it in result
+    // if the letter match -> {letter} - .includes
+    //  {letter} = A_lmost
+    // if the letter NO match -> letter
+    // letter = N_o
+    for (let i = 0; i < 5; i++) {
+        if (guessWord[i] === secretWord[i]) {
+            result.push("R");
+            remainingLetters.splice(remainingLetters.indexOf(guessWord[i]), 1);
+        } else {
+            result.push("N");
+        }
+    }
+
 
 });
 
