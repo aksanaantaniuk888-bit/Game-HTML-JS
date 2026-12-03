@@ -105,15 +105,30 @@ guessForm.addEventListener("submit", (event) => {
             }
         }
     }
+
+
+
+    // output result - formating
+    // loop through the result 
+    // if R -> [ ]
+    // else if A -> ( )
+    // else if N -> letter
+
+    for (let i = 0; i < 5; i++) {
+        if (result[i] === "R") {
+            result[i] = `[${guessWord[i]}]`;
+        } else if (result[i] === "A") {
+            result[i] = `(${guessWord[i]})`;
+        } else {
+            result[i] = guessWord[i];
+        }
+    }
     console.log(result);
+
+
 });
 
 
-
-
-
-
-// output - formating
 //attempts
 // guess history
 // game result
