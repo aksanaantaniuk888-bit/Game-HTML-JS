@@ -1,14 +1,45 @@
-// // // Wordle Game 
-// // // Game where you have to guess word 
-// // // 5-letter word with 6 attemps
-// // // each letter will be check for matching with correct answer
-// // // give output of the guessing word with hints [ ], ( )
-// // // if letter  is match 
-// // // WITH right position = it will show [ letter ]
-// // // if letter is only match BUT
-// // // position - wrong -> this letter show  ( letter )
-// // // if letter doesn't match 
-// // // show the letter without any brackets
+// Wordle Game 
+// Game where you have to guess word 
+// 5-letter word with 6 attemps
+// store a questions with correct answers 
+// randomly select one question
+
+// input 
+// user enters a word 
+// check if the word has exactly 5 letters
+// accept uppercase and lowercase letters
+// input can't be empty 
+
+
+// each letter will be check for matching with correct answer
+// if letter  is match AND right position = it will show [ letter ]
+// if letter is only match BUT position - wrong -> this letter show  ( letter )
+// if letter doesn't match 
+// show the letter without any brackets
+
+// give output of the guessing word with hints [ ], ( )
+
+// ATTEMPTS
+// increase the number of used attempts after each valid guess
+// decrease the number of remaining attempts
+// show how many attempts are left 
+
+// Game result
+// if the user guesses the correct word -> show a winning message
+// if the user uses all 6 attempts without guessing the word -> show a losing message and answer
+
+//Game timer
+// record the start time
+// recocrd the end 
+// calculate aftre attempts and show the game duration
+
+//Game History 
+// save the results of previous games
+// store the correct answer, attempts and game duration
+// show the newest game result first
+// keep only the last 3 game results
+
+
 
 
 // Project Requirements
