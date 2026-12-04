@@ -45,6 +45,7 @@ const guessForm = document.getElementById("guessForm");
 const questionElement = document.getElementById("question");
 const message = document.getElementById("message");
 const input = document.getElementById("guess");
+const resultElement = document.getElementById("result");
 
 // display random question - connect js and html form
 questionElement.textContent = question;
@@ -124,7 +125,7 @@ guessForm.addEventListener("submit", (event) => {
         }
     }
     console.log(result);
-
+    resultElement.textContent = result.join(" ");
 
 });
 
