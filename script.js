@@ -47,6 +47,7 @@ const questionElement = document.getElementById("question");
 const message = document.getElementById("message");
 const input = document.getElementById("guess");
 const attemptsElement = document.getElementById("attempts");
+const playAgain = document.getElementById("playAgain");
 
 // display random question - connect js and html form
 questionElement.textContent = question;
@@ -168,14 +169,20 @@ guessForm.addEventListener("submit", (event) => {
 
     if (guessWord === secretWord) {
         message.textContent = "Congratulations! You guessed the word!";
+        playAgain.hidden = false;
     } else if (remainingAttempts === 0) {
         message.textContent = `Better luck next time! The correct word was ${secretWord}.`
+        playAgain.hidden = false;
     }
+
 
 
 
 
 });
 
-
+// play again button
+playAgain.addEventListener("click", () => {
+    location.reload();
+});
 
