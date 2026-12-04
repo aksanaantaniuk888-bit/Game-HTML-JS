@@ -11,10 +11,10 @@ const questions = [
 // get a length of the array questions
 //generate a random index
 
-const randomIndex = Math.floor(Math.random() * questions.length);
+let randomIndex = Math.floor(Math.random() * questions.length);
 // get a questions by its generated index
-const question = questions[randomIndex][0];
-const secretWord = questions[randomIndex][1];
+let question = questions[randomIndex][0];
+let secretWord = questions[randomIndex][1];
 
 
 // Game variables
@@ -52,6 +52,7 @@ const submitButton = document.getElementById("submit");
 const startTime = new Date();
 const endTime = new Date();
 const timerElement = document.getElementById("timer");
+const gameHistoryElement = document.getElementById("gameHistory");
 
 // display random question - connect js and html form
 questionElement.textContent = question;
@@ -229,10 +230,20 @@ guessForm.addEventListener("submit", (event) => {
             gameResult.pop();
             console.log(gameResult);
         }
+        gameHistoryElement.textContent = "";
+
+        for (let i = 0; i < gameHistory.length; i++) {
+            const game = gameHistory[i];
+            const newGame = document.createElement("p");
+            newGame.textContent = `Word: ${game[0]}, Attempts: ${game[1]}, Time: ${game[2]} seconds, Result: ${game[3]}`;
+            gameHistoryElement.appendChild(newGame);
+        }
+
+
     };
 });
 
-// play again button
+// play again button !!!! FIX IT
 playAgain.addEventListener("click", () => {
     location.reload();
 });
