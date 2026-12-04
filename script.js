@@ -226,7 +226,7 @@ guessForm.addEventListener("submit", (event) => {
         gameHistory.unshift([secretWord, usedAttempts, gameDuration, gameResult]);
         console.log(gameHistory);
 
-        if (gameHistory > 3) {
+        if (gameHistory.length > 3) {
             gameResult.pop();
             console.log(gameResult);
         }
@@ -244,8 +244,15 @@ guessForm.addEventListener("submit", (event) => {
 });
 
 // play again button !!!! FIX IT
+// reset game attempts - after click: used attempts=0, remaining=6
+//clear a guess history
+// reset e text message
+// 
 playAgain.addEventListener("click", () => {
-    location.reload();
+    usedAttempts = 0;
+    remainingAtttempts = maxAttempts;
+    attemptsElement.textContent = `Attempts remaining: ${remainingAttempts}`;
 });
+
 
 
