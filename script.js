@@ -40,12 +40,14 @@ const secretWord = questions[randomIndex][1];
 //- guessForm - input 
 //- questionElement
 // -message feedback 
+// -attempts
 const guessWord = document.getElementById("guess");
 const guessForm = document.getElementById("guessForm");
 const questionElement = document.getElementById("question");
 const message = document.getElementById("message");
 const input = document.getElementById("guess");
 const resultElement = document.getElementById("result");
+const attemptsElement = document.getElementById("attempts");
 
 // display random question - connect js and html form
 questionElement.textContent = question;
@@ -97,7 +99,6 @@ guessForm.addEventListener("submit", (event) => {
     // if the letter NO match -> letter
     // letter = N_o
 
-
     for (let i = 0; i < 5; i++) {
         if (guessWord[i] === secretWord[i]) {
             result.push("R");
@@ -143,6 +144,7 @@ guessForm.addEventListener("submit", (event) => {
     // show how many attemts are left
     usedAttempts++;
     remainingAttempts--;
+    attemptsElement.textContent = `Attempts remaining: ${remainingAttempts}`;
     console.log(usedAttempts);
     console.log(remainingAttempts);
 
