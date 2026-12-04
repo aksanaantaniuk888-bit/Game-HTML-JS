@@ -51,6 +51,7 @@ const playAgain = document.getElementById("playAgain");
 const submitButton = document.getElementById("submit");
 const startTime = new Date();
 const endTime = new Date();
+const timerElement = document.getElementById("timer");
 
 // display random question - connect js and html form
 questionElement.textContent = question;
@@ -195,7 +196,8 @@ guessForm.addEventListener("submit", (event) => {
     if (guessWord === secretWord || remainingAttempts === 0) {
         endTime.setTime(Date.now());
         const gameDuration = Math.floor((endTime - startTime) / 1000);
-        console.log(gameDuration);
+        timerElement.textContent = `Game duration: ${gameDuration} sec.`;
+
     }
 
 
