@@ -46,7 +46,6 @@ const guessForm = document.getElementById("guessForm");
 const questionElement = document.getElementById("question");
 const message = document.getElementById("message");
 const input = document.getElementById("guess");
-const resultElement = document.getElementById("result");
 const attemptsElement = document.getElementById("attempts");
 
 // display random question - connect js and html form
@@ -63,7 +62,11 @@ const maxAttempts = 6;
 let usedAttempts = 0;
 let remainingAttempts = maxAttempts;
 
+// array for all guesses
+const guessHistory = [];
+const historyElement = document.getElementById("guessHistory");
 
+//EVENT LISTENER
 guessForm.addEventListener("submit", (event) => {
     event.preventDefault();
     const guessWord = input.value.toLowerCase();
@@ -133,8 +136,8 @@ guessForm.addEventListener("submit", (event) => {
             result[i] = guessWord[i];
         }
     }
-    console.log(result);
-    resultElement.textContent = result.join(" ");
+
+
 
     //attempts
     // max attempts = 6
@@ -145,14 +148,20 @@ guessForm.addEventListener("submit", (event) => {
     usedAttempts++;
     remainingAttempts--;
     attemptsElement.textContent = `Attempts remaining: ${remainingAttempts}`;
-    console.log(usedAttempts);
-    console.log(remainingAttempts);
+
+    // show the guess history
+    // store all guesses in array
+    // add newest guest first - unshift
+    guessHistory.unshift(result.join(" "));
+
+    const newGuess = document.createElement("p");
+    newGuess.textContent = guessHistory[0];
+    historyElement.prepend(newGuess);
 
 });
 
 
 
-// guess history
 // game result
 // game timer
 // game history 
