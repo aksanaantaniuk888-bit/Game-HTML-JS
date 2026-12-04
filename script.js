@@ -158,10 +158,24 @@ guessForm.addEventListener("submit", (event) => {
     newGuess.textContent = guessHistory[0];
     historyElement.prepend(newGuess);
 
+    // game result
+    // check if the guess Word === secretWord. -> winning message
+    // stop the game 
+    // show button play again -> click - reload the page 
+    // else if remainingAttempts = 0 -> losing message 
+    // stop thhe game 
+    //show the button play again -> click - reload the page
+
+    if (guessWord === secretWord) {
+        message.textContent = "Congratulations! You guessed the word!";
+    } else if (remainingAttempts === 0) {
+        message.textContent = `Better luck next time! The correct word was ${secretWord}.`
+    }
+
+
+
+
 });
 
 
 
-// game result
-// game timer
-// game history 
