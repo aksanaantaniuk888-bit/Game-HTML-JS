@@ -49,6 +49,8 @@ const input = document.getElementById("guess");
 const attemptsElement = document.getElementById("attempts");
 const playAgain = document.getElementById("playAgain");
 const submitButton = document.getElementById("submit");
+const startTime = new Date();
+const endTime = new Date();
 
 // display random question - connect js and html form
 questionElement.textContent = question;
@@ -180,6 +182,20 @@ guessForm.addEventListener("submit", (event) => {
         input.disabled = true;
         submitButton.disabled = true;
         playAgain.hidden = false;
+    }
+
+    //Game timer
+    // record the start time
+    // 
+    //record the end time when the user wins or loses
+    //if guessWord === secretWord OR remainingAttempts === 0 
+    // calculate the game duration
+
+
+    if (guessWord === secretWord || remainingAttempts === 0) {
+        endTime.setTime(Date.now());
+        const gameDuration = Math.floor((endTime - startTime) / 1000);
+        console.log(gameDuration);
     }
 
 
