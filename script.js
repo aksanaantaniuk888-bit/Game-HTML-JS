@@ -252,6 +252,13 @@ playAgain.addEventListener("click", () => {
     usedAttempts = 0;
     remainingAtttempts = maxAttempts;
     attemptsElement.textContent = `Attempts remaining: ${remainingAttempts}`;
+    while (guessHistory.length > 0) {
+        guessHistory.shift();
+    }
+
+    historyElement.textContent = "";
+
+
 });
 
 
