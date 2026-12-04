@@ -56,6 +56,12 @@ questionElement.textContent = question;
 //  create input=guessWord - convert the word to lowercase
 // print guessWord
 
+//set up for attempts on 1 guess
+const maxAttempts = 6;
+let usedAttempts = 0;
+let remainingAttempts = maxAttempts;
+
+
 guessForm.addEventListener("submit", (event) => {
     event.preventDefault();
     const guessWord = input.value.toLowerCase();
@@ -90,6 +96,8 @@ guessForm.addEventListener("submit", (event) => {
     //  {letter} = A_lmost
     // if the letter NO match -> letter
     // letter = N_o
+
+
     for (let i = 0; i < 5; i++) {
         if (guessWord[i] === secretWord[i]) {
             result.push("R");
@@ -102,7 +110,7 @@ guessForm.addEventListener("submit", (event) => {
         if (result[i] === "N") {
             if (remainingLetters.includes(guessWord[i])) {
                 result[i] = "A";
-                remainingLetters.splice(remainingLetters.indexOf(guessWord[i], 1));
+                remainingLetters.splice(remainingLetters.indexOf(guessWord[i]), 1);
             }
         }
     }
@@ -127,10 +135,21 @@ guessForm.addEventListener("submit", (event) => {
     console.log(result);
     resultElement.textContent = result.join(" ");
 
+    //attempts
+    // max attempts = 6
+    // set up fot 1 guesses start with 0, remaining 6 
+    // +1 attempts for start guesses after each guess
+    // -1 attempts from remaining  after each guess -> when it will be 6 = finished the game
+    // show how many attemts are left
+    usedAttempts++;
+    remainingAttempts--;
+    console.log(usedAttempts);
+    console.log(remainingAttempts);
+
 });
 
 
-//attempts
+
 // guess history
 // game result
 // game timer
