@@ -71,6 +71,9 @@ let remainingAttempts = maxAttempts;
 const guessHistory = [];
 const historyElement = document.getElementById("guessHistory");
 
+//array for game history
+let gameHistory = [];
+
 //EVENT LISTENER
 guessForm.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -172,42 +175,66 @@ guessForm.addEventListener("submit", (event) => {
     //show the button play again -> click - reload the page
     // when we see play again button -> disable the input and submit button
 
-
+    let gameOver = false;
     if (guessWord === secretWord) {
         message.textContent = "Congratulations! You guessed the word!";
         input.disabled = true;
         submitButton.disabled = true;
         playAgain.hidden = false;
+        gameOver = true;
     } else if (remainingAttempts === 0) {
         message.textContent = `Better luck next time! The correct word was ${secretWord}.`
         input.disabled = true;
         submitButton.disabled = true;
         playAgain.hidden = false;
+        gameOver = true;
     }
-
-    //Game timer
-    // record the start time
-    // 
-    //record the end time when the user wins or loses
-    //if guessWord === secretWord OR remainingAttempts === 0 
-    // calculate the game duration
+    if (gameOver) {
 
 
-    if (guessWord === secretWord || remainingAttempts === 0) {
-        endTime.setTime(Date.now());
-        const gameDuration = Math.floor((endTime - startTime) / 1000);
-        timerElement.textContent = `Game duration: ${gameDuration} sec.`;
+        //Game timer
+        // record the start time
+        // 
+        //record the end time when the user wins or loses
+        //if guessWord === secretWord OR remainingAttempts === 0 
+        // calculate the game duration
 
-    }
+        let gameDuration;
+        if (guessWord === secretWord || remainingAttempts === 0) {
+            endTime.setTime(Date.now());
+            gameDuration = Math.floor((endTime - startTime) / 1000);
+            timerElement.textContent = `Game duration: ${gameDuration} sec.`;
 
+        }
 
+        // game history
+        // create empty array for game history
+        //saved ? the coorect answer and used attempts and game duration and won or lost
+        //keep only last 3 game result -  check  length =<3
+        // remove oldest 1 result after 3 game - .pop()
+        // showest newes game rusult first - .unshifft()
+        // result = secreWord, usedAttempts, gameDuration, gameResult 
 
+        let gameResult;
+        if (guessWord === secretWord) {
+            gameResult = "Won";
+        } else {
+            gameResult = "Lost";
+        }
 
+        gameHistory.unshift([secretWord, usedAttempts, gameDuration, gameResult]);
+        console.log(gameHistory);
 
+        if (gameHistory > 3) {
+            gameResult.pop();
+            console.log(gameResult);
+        }
+    };
 });
 
 // play again button
 playAgain.addEventListener("click", () => {
     location.reload();
 });
+
 
