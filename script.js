@@ -75,11 +75,17 @@ const historyElement = document.getElementById("guessHistory");
 //array for game history
 let gameHistory = [];
 
+//
+//
+//
 //EVENT LISTENER
 guessForm.addEventListener("submit", (event) => {
+
     event.preventDefault();
     const guessWord = input.value.toLowerCase();
     console.log(guessWord);
+
+
 
     //check the length guessWord for the length
     // if the guessWord length is != 5  --> show the message word has to be with 5 letters
@@ -227,20 +233,20 @@ guessForm.addEventListener("submit", (event) => {
         console.log(gameHistory);
 
         if (gameHistory.length > 3) {
-            gameResult.pop();
-            console.log(gameResult);
+            gameHistory.pop();
+            console.log(gameHistory);
         }
-        gameHistoryElement.textContent = "";
+    }
+    gameHistoryElement.textContent = "";
 
-        for (let i = 0; i < gameHistory.length; i++) {
-            const game = gameHistory[i];
-            const newGame = document.createElement("p");
-            newGame.textContent = `Word: ${game[0]}, Attempts: ${game[1]}, Time: ${game[2]} seconds, Result: ${game[3]}`;
-            gameHistoryElement.appendChild(newGame);
-        }
+    for (let i = 0; i < gameHistory.length; i++) {
+        const game = gameHistory[i];
+        const newGame = document.createElement("p");
+        newGame.textContent = `Word: ${game[0]}, Attempts: ${game[1]}, Time: ${game[2]} seconds, Result: ${game[3]}`;
+        gameHistoryElement.appendChild(newGame);
+    }
 
 
-    };
 });
 
 // play again button !!!! FIX IT
@@ -249,6 +255,13 @@ guessForm.addEventListener("submit", (event) => {
 // reset e text message
 // 
 playAgain.addEventListener("click", () => {
+
+    randomIndex = Math.floor(Math.random() * questions.length);
+    question = questions[randomIndex][0];
+    secretWord = questions[randomIndex][1];
+    questionElement.textContent = question;
+
+
     usedAttempts = 0;
     remainingAttempts = maxAttempts;
     attemptsElement.textContent = `Attempts remaining: ${remainingAttempts}`;
