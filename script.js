@@ -250,14 +250,22 @@ guessForm.addEventListener("submit", (event) => {
 // 
 playAgain.addEventListener("click", () => {
     usedAttempts = 0;
-    remainingAtttempts = maxAttempts;
+    remainingAttempts = maxAttempts;
     attemptsElement.textContent = `Attempts remaining: ${remainingAttempts}`;
     while (guessHistory.length > 0) {
         guessHistory.shift();
     }
 
     historyElement.textContent = "";
+    input.value = "";
+    message.textContent = "";
+    timerElement.textContent = "";
 
+    startTime.setTime(Date.now());
+
+    input.disabled = false;
+    submitButton.disabled = false;
+    playAgain.hidden = true;
 
 });
 
