@@ -5,18 +5,39 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Wordle Game</title>
-    <link rel="stylesheet" href="">
+
 </head>
 
 <body>
 
 
     <main>
-        <h1>This is a Heading</h1>
+        <h1>Wordle Game</h1>
 
+        <form id="guessForm">
+            <fieldset>
+                <legend> Guess the 5-letter word. You have 6 attempts.</legend>
+                <p>[a] - Correct letter, correct position.</p>
+                <p>(a) - Correct letter, wrong position.</p>
+                <p>a - Letter is not in the word.</p>
+                <h3 id="question"> question </h3>
+                <label for="guess"> Enter yout guess: </label>
+                <input type="text" id="guess" required>
+                <button id="submit" type="submit">Submit</button>
+                <p id="attempts"> Attempts remaining: 6 </p>
+                <p id="message"> </p>
+                <p id="timer"> </p>
+                <p id="guessHistory"> </p>
+                <button type="button" id="playAgain" hidden>Play Again</button>
+            </fieldset>
+
+        </form>
+        <h3> Game History</h3>
+        <div id="gameHistory"> </div>
     </main>
 
-    <script src=""></script>
+    <script src="script.js"></script>
+
 
 </body>
 
