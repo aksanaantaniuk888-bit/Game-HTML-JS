@@ -16,7 +16,10 @@ A simple Wordle-style game built with HTML and JavaScript for my Techtonica proj
 
 ## Demo
 
+[Play Wordle Game](https://aksanaantaniuk888-bit.github.io/Game-HTML-JS/)
+
 [Watch Game Demo](./demo.mov)
+
 
 ## Features
 
@@ -37,7 +40,7 @@ Game history is saved while the page is open. Refreshing the page clears the his
 
 ## How to Run Locally
 
-1. 1. Clone the repository: git clone [Game-HTML-JS](https://github.com/aksanaantaniuk888-bit/Game-HTML-JS.git)
+1. Clone the repository: git clone [Game-HTML-JS](https://github.com/aksanaantaniuk888-bit/Game-HTML-JS.git)
 2. Open the Game-HTML-JS project folder.
 3. Open index.html in your browser.
 4. Start playing!
