@@ -87,7 +87,8 @@ guessForm.addEventListener("submit", (event) => {
 
     event.preventDefault();
     const guessWord = input.value.toLowerCase();
-    console.log(guessWord);
+    input.value = "";
+
 
 
 
