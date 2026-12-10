@@ -45,7 +45,7 @@ let secretWord = questions[randomIndex][1];
 //- questionElement
 // -message feedback 
 // -attempts
-const guessWord = document.getElementById("guess");
+
 const guessForm = document.getElementById("guessForm");
 const questionElement = document.getElementById("question");
 const message = document.getElementById("message");
@@ -190,18 +190,15 @@ guessForm.addEventListener("submit", (event) => {
     let gameOver = false;
     if (guessWord === secretWord) {
         message.textContent = "Congratulations! You guessed the word!";
-        input.disabled = true;
-        submitButton.disabled = true;
-        playAgain.hidden = false;
         gameOver = true;
     } else if (remainingAttempts === 0) {
         message.textContent = `Better luck next time! The correct word was ${secretWord}.`
-        input.disabled = true;
-        submitButton.disabled = true;
-        playAgain.hidden = false;
         gameOver = true;
     }
     if (gameOver) {
+        input.disabled = true;
+        submitButton.disabled = true;
+        playAgain.hidden = false;
 
 
         //Game timer
@@ -254,7 +251,7 @@ guessForm.addEventListener("submit", (event) => {
 
 });
 
-// play again button !!!! FIX IT
+// play again button
 // reset game attempts - after click: used attempts=0, remaining=6
 //clear a guess history
 // reset e text message
