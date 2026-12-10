@@ -4,12 +4,15 @@
 // 3. return - what display
 // 4. export 
 
+import { useState } from 'react'
 import Question from './components/Question.jsx'
 import { questions } from './questions.js'
 import './App.css'
 
 function App() {
-  const question = questions[0][0];
+  const [randomIndex] = useState(
+    () => Math.floor(Math.random() * questions.length));
+  const question = questions[randomIndex][0];
 
 
 
