@@ -1,4 +1,4 @@
-
+import Question from './components/Question.jsx'
 import './App.css'
 
 function App() {
@@ -7,8 +7,8 @@ function App() {
   return (
     <>
 
-      <h1>Get started</h1>
-
+      <h1>Wordle Game</h1>
+      <Question />
     </>
   )
 }
