@@ -5,10 +5,11 @@
 // 4. export 
 
 import Question from './components/Question.jsx'
+import { questions } from './questions.js'
 import './App.css'
 
 function App() {
-  const question = 'What animal might you see on a farm?';
+  const question = questions[0][0];
 
 
 
