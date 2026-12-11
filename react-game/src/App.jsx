@@ -11,20 +11,23 @@ import GuessForm from './components/GuessForm.jsx'
 import './App.css'
 
 function App() {
+
   const [randomIndex] = useState(
     () => Math.floor(Math.random() * questions.length));
   const question = questions[randomIndex][0];
 
+  const handleGuess = (guessWord) => {
+    console.log(guessWord);
+  };
 
-
-  return ( // what exactly. display 
+  return ( // what exactly display 
     <>
 
       <h1>Wordle Game</h1>
       <Question question={question} />
-      <GuessForm />
+      <GuessForm onGuess={handleGuess} />
     </>
   )
 }
 
-export default App
+export default App 
