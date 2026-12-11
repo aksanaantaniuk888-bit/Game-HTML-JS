@@ -3,8 +3,13 @@ function GuessForm() {
     console.log("GuessForm");
     const [guessWord, setGuessWord] = useState("");
     console.log(guessWord);
+
+    const handleSubmit = (event) => {
+        event.preventDefault();
+    }
+
     return ( // for -> htmlFor, 
-        <form>
+        <form onSubmit={handleSubmit}>
             <label htmlFor="guess">Enter your guess:</label>
             <input type="text" id="guess" required value={guessWord} onChange={(event) => setGuessWord(event.target.value)} />
 
