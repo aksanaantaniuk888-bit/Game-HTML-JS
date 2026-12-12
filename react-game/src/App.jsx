@@ -17,6 +17,11 @@ function App() {
   const question = questions[randomIndex][0];
 
   const handleGuess = (guessWord) => {
+    guessWord = guessWord.toLowerCase();
+    if (guessWord.length !== 5) {
+      console.log("please enter a 5 letter word.");
+      return;
+    }
     console.log(guessWord);
   };
 
