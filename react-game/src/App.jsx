@@ -16,12 +16,21 @@ function App() {
     () => Math.floor(Math.random() * questions.length));
   const question = questions[randomIndex][0];
 
+  // create where we can store the messages = empty
+  const [message, setMessage] = useState("");
+
+  // validation of guessWord 
+  // toLoweCase, message if word !== 5 -> setMessage
   const handleGuess = (guessWord) => {
     guessWord = guessWord.toLowerCase();
     if (guessWord.length !== 5) {
-      console.log("please enter a 5 letter word.");
+      setMessage("Please enter a 5-letter word.");
+      console.log("please enter a 5-letter word.");
       return;
     }
+
+    // show empty message when the guessWord === 5
+    setMessage("");
     console.log(guessWord);
   };
 
@@ -31,6 +40,7 @@ function App() {
       <h1>Wordle Game</h1>
       <Question question={question} />
       <GuessForm onGuess={handleGuess} />
+      <p>{message}</p>
     </>
   )
 }
