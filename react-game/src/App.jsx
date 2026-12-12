@@ -30,7 +30,10 @@ function App() {
     guessWord = guessWord.toLowerCase();
     if (guessWord.length !== 5) {
       setMessage("Please enter a 5-letter word.");
-      console.log("please enter a 5-letter word.");
+      return;
+    }
+    // stop the function if attemps = 0
+    if (remainingAttempts === 0) {
       return;
     }
 
