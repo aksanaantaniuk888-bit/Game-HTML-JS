@@ -8,6 +8,7 @@ import { useState } from 'react'
 import Question from './components/Question.jsx'
 import { questions } from './questions.js'
 import GuessForm from './components/GuessForm.jsx'
+import { checkGuess } from './checkGuess.js'
 import './App.css'
 
 function App() {
@@ -15,6 +16,7 @@ function App() {
   const [randomIndex] = useState(
     () => Math.floor(Math.random() * questions.length));
   const question = questions[randomIndex][0];
+  const secretWord = questions[randomIndex][1];
 
   // create where we can store the messages = empty
   const [message, setMessage] = useState("");
@@ -32,6 +34,8 @@ function App() {
       setMessage("Please enter a 5-letter word.");
       return;
     }
+
+
     // stop the function if attemps = 0
     if (remainingAttempts === 0) {
       return;
@@ -39,9 +43,16 @@ function App() {
 
     // show empty message when the guessWord === 5
     setMessage("");
+    // call the function checkGuess 
+    const result = checkGuess(guessWord, secretWord);
+    console.log(result);
+
     // -1 attempts when the guessWord ===5
     setRemainingAttempts(remainingAttempts - 1);
     console.log(remainingAttempts);
+
+
+
   };
 
   return ( // what exactly display 
