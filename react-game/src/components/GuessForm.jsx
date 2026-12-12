@@ -1,11 +1,15 @@
 import { useState } from 'react'
-function GuessForm() {
+function GuessForm(props) {
+
     console.log("GuessForm");
     const [guessWord, setGuessWord] = useState("");
     console.log(guessWord);
 
     const handleSubmit = (event) => {
         event.preventDefault();
+        props.onGuess(guessWord);
+        //clear the input
+        setGuessWord("");
     }
 
     return ( // for -> htmlFor, 
