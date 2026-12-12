@@ -19,6 +19,11 @@ function App() {
   // create where we can store the messages = empty
   const [message, setMessage] = useState("");
 
+  // create state for attempts = 6 (max)
+  const maxAttempts = 6;
+  const [remainingAttempts, setRemainingAttempts] = useState(maxAttempts);
+
+
   // validation of guessWord 
   // toLoweCase, message if word !== 5 -> setMessage
   const handleGuess = (guessWord) => {
@@ -31,7 +36,9 @@ function App() {
 
     // show empty message when the guessWord === 5
     setMessage("");
-    console.log(guessWord);
+    // -1 attempts when the guessWord ===5
+    setRemainingAttempts(remainingAttempts - 1);
+    console.log(remainingAttempts);
   };
 
   return ( // what exactly display 
@@ -41,6 +48,7 @@ function App() {
       <Question question={question} />
       <GuessForm onGuess={handleGuess} />
       <p>{message}</p>
+      <p>Attempts remaining: {remainingAttempts}</p>
     </>
   )
 }
