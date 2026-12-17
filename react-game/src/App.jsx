@@ -70,7 +70,7 @@ function App() {
       setGameHistory([
         [secretWord, usedAttempts, duration, gameResult],
         ...gameHistory
-      ]);
+      ].slice(0, 3));
     }
 
 
@@ -118,14 +118,16 @@ function App() {
       <p>{message}</p>
       <p>Attempts remaining: {remainingAttempts}</p>
       {gameOver && <p>Game duration: {gameDuration} seconds</p>}
-      <h2> Guess History</h2>
+      {guessHistory.length > 0 && <p>{guessHistory[0]}</p>}
+      {gameOver && <button onClick={handlePlayAgain}>Play Again</button>}
+      <h2>Guess History</h2>
+      {guessHistory.map((guess, index) => <p key={index}>{guess}</p>)}
+      <h2>Game History</h2>
       {gameHistory.map((game, index) => (
         <p key={index}>
           {game[0]} | {game[1]} attempts | {game[2]} seconds | {game[3]}
         </p>
       ))}
-      {gameOver && <button onClick={handlePlayAgain}> Play Again </button>}
-      {guessHistory.map((guess, index) => <p key={index}>{guess}</p>)}
     </>
   )
 }

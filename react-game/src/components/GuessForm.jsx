@@ -1,7 +1,6 @@
 import { useState } from 'react'
 function GuessForm(props) {
 
-    console.log("GuessForm");
     const [guessWord, setGuessWord] = useState("");
 
 
