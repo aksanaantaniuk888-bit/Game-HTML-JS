@@ -10,6 +10,7 @@ import Attempts from './components/Attempts.jsx'
 import Message from './components/Message.jsx'
 import GameDuration from './components/GameDuration.jsx'
 import LatestGuess from './components/LatestGuess.jsx'
+import PlayAgain from './components/PlayAgain.jsx'
 import Question from './components/Question.jsx'
 import GuessForm from './components/GuessForm.jsx'
 import useGame from './hooks/useGame.js'
@@ -138,7 +139,7 @@ function App() {
       <Attempts remainingAttempts={remainingAttempts} />
       <GameDuration gameOver={gameOver} GameDuration={gameDuration} />
       <LatestGuess guessHistory={guessHistory} />
-      {gameOver && <button onClick={handlePlayAgain}>Play Again</button>}
+      <PlayAgain gameOver={gameOver} onPlayAgain={handlePlayAgain} />
       <h2>Guess History</h2>
       {guessHistory.map((guess, index) => <p key={index}>{guess}</p>)}
       <h2>Game History</h2>
