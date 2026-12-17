@@ -25,7 +25,8 @@ function App() {
   const maxAttempts = 6;
   const [remainingAttempts, setRemainingAttempts] = useState(maxAttempts);
 
-
+  // store guess history
+  const [guessHistory, setGuessHistory] = useState([]);
   // validation of guessWord 
   // toLoweCase, message if word !== 5 -> setMessage
   const handleGuess = (guessWord) => {
@@ -45,13 +46,21 @@ function App() {
     setMessage("");
     // call the function checkGuess 
     const result = checkGuess(guessWord, secretWord);
-    console.log(result);
+    //save result and guesshistory after attemp
+    setGuessHistory([result, ...guessHistory]);
+
 
     // -1 attempts when the guessWord ===5
     setRemainingAttempts(remainingAttempts - 1);
-    console.log(remainingAttempts);
 
 
+    // message win
+    if (guessWord === secretWord) {
+      setMessage("Congratulations! You guessed the word!")
+    } else if (remainingAttempts - 1 === 0) {
+      setMessage(`Better luck next time! The correct word was ${secretWord}.`)
+
+    }
 
   };
 
@@ -63,6 +72,8 @@ function App() {
       <GuessForm onGuess={handleGuess} />
       <p>{message}</p>
       <p>Attempts remaining: {remainingAttempts}</p>
+      <h2> Guess History</h2>
+      {guessHistory.map((guess, index) => <p key={index}>{guess}</p>)}
     </>
   )
 }
