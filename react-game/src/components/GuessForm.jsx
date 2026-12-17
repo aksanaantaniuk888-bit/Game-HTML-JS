@@ -3,7 +3,7 @@ function GuessForm(props) {
 
     console.log("GuessForm");
     const [guessWord, setGuessWord] = useState("");
-    console.log(guessWord);
+
 
     const handleSubmit = (event) => {
         event.preventDefault();
@@ -15,7 +15,7 @@ function GuessForm(props) {
     return ( // for -> htmlFor, 
         <form onSubmit={handleSubmit}>
             <label htmlFor="guess">Enter your guess:</label>
-            <input type="text" id="guess" required value={guessWord} onChange={(event) => setGuessWord(event.target.value)} />
+            <input type="text" id="guess" required value={guessWord} onChange={(event) => setGuessWord(event.target.value)} disabled={props.gameOver} />
 
             <button id="submit" type="submit">Submit</button>
         </form>

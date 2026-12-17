@@ -76,7 +76,7 @@ function App() {
 
       <h1>Wordle Game</h1>
       <Question question={question} />
-      <GuessForm onGuess={handleGuess} />
+      <GuessForm onGuess={handleGuess} gameOver={gameOver} />
       <p>{message}</p>
       <p>Attempts remaining: {remainingAttempts}</p>
       <h2> Guess History</h2>
