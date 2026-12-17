@@ -5,7 +5,7 @@
 // 4. export 
 
 
-
+import GameInstructions from './components/GameInstructions.jsx'
 import Attempts from './components/Attempts.jsx'
 import Message from './components/Message.jsx'
 import GameDuration from './components/GameDuration.jsx'
@@ -135,6 +135,7 @@ function App() {
     <>
 
       <h1>Wordle Game</h1>
+      <GameInstructions />
       <Question question={question} />
       <GuessForm onGuess={handleGuess} gameOver={gameOver} />
       <Message message={message} />
