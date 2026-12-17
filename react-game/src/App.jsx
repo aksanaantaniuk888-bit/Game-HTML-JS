@@ -32,8 +32,10 @@ function App() {
   const [gameOver, setGameOver] = useState(false);
 
   //store the game start time
-  // Store the game start time
   const [startTime, setStartTime] = useState(() => new Date());
+
+  //game duration
+  const [gameDuration, setGameDuration] = useState(0);
 
   // validation of guessWord 
   // toLoweCase, message if word !== 5 -> setMessage
@@ -51,7 +53,7 @@ function App() {
     // calculate game duration
     if (guessWord === secretWord || remainingAttempts - 1 === 0) {
       const endTime = new Date();
-      const gameDuration = Math.floor((endTime - startTime) / 1000);
+      setGameDuration(Math.floor((endTime - startTime) / 1000));
 
     }
 
@@ -87,6 +89,7 @@ function App() {
     setMessage("");
     setGameOver(false);
     setStartTime(new Date());
+    setGameDuration(0);
   };
 
   return ( // what exactly display 
@@ -97,6 +100,7 @@ function App() {
       <GuessForm onGuess={handleGuess} gameOver={gameOver} />
       <p>{message}</p>
       <p>Attempts remaining: {remainingAttempts}</p>
+      {gameOver && <p>Game duration: {gameDuration} seconds</p>}
       <h2> Guess History</h2>
       {gameOver && <button onClick={handlePlayAgain}> Play Again </button>}
       {guessHistory.map((guess, index) => <p key={index}>{guess}</p>)}
