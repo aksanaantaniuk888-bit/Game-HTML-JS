@@ -6,9 +6,10 @@
 
 import { useState } from 'react'
 import Question from './components/Question.jsx'
-import { questions } from './questions.js'
+import { questions } from './data/questions.js'
 import GuessForm from './components/GuessForm.jsx'
-import { checkGuess } from './checkGuess.js'
+import { checkGuess } from './utils/checkGuess.js'
+
 import './App.css'
 
 function App() {

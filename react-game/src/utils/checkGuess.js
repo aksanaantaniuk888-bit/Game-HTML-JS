@@ -1,3 +1,5 @@
+//utils - how to process or calculate data
+
 
 // get guessWord and secretWOrd for comparing
 export function checkGuess(guessWord, secretWord) {
