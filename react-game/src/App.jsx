@@ -7,6 +7,7 @@
 
 
 import Attempts from './components/Attempts.jsx'
+import Message from './components/Message.jsx'
 import Question from './components/Question.jsx'
 import GuessForm from './components/GuessForm.jsx'
 import useGame from './hooks/useGame.js'
@@ -131,7 +132,7 @@ function App() {
       <h1>Wordle Game</h1>
       <Question question={question} />
       <GuessForm onGuess={handleGuess} gameOver={gameOver} />
-      <p>{message}</p>
+      <Message message={message} />
       <Attempts remainingAttempts={remainingAttempts} />
       {gameOver && <p>Game duration: {gameDuration} seconds</p>}
       {guessHistory.length > 0 && <p>{guessHistory[0]}</p>}
