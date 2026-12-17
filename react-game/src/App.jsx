@@ -27,6 +27,10 @@ function App() {
 
   // store guess history
   const [guessHistory, setGuessHistory] = useState([]);
+
+  // store game status 
+  const [gameOver, setGameOver] = useState(false);
+
   // validation of guessWord 
   // toLoweCase, message if word !== 5 -> setMessage
   const handleGuess = (guessWord) => {
@@ -57,9 +61,10 @@ function App() {
     // message win
     if (guessWord === secretWord) {
       setMessage("Congratulations! You guessed the word!")
+      setGameOver(true);
     } else if (remainingAttempts - 1 === 0) {
       setMessage(`Better luck next time! The correct word was ${secretWord}.`)
-
+      setGameOver(true);
     }
 
   };
