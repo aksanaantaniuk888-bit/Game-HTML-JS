@@ -13,7 +13,7 @@ import './App.css'
 
 function App() {
 
-  const [randomIndex] = useState(
+  const [randomIndex, setRandomIndex] = useState(
     () => Math.floor(Math.random() * questions.length));
   const question = questions[randomIndex][0];
   const secretWord = questions[randomIndex][1];
@@ -72,6 +72,7 @@ function App() {
   };
   // play again - call everything that we need for new game
   const handlePlayAgain = () => {
+    setRandomIndex(Math.floor(Math.random() * questions.length));
     setRemainingAttempts(maxAttempts);
     setGuessHistory([]);
     setMessage("");
