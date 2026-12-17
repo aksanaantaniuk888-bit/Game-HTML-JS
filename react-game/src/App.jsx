@@ -34,6 +34,11 @@ function App() {
   // validation of guessWord 
   // toLoweCase, message if word !== 5 -> setMessage
   const handleGuess = (guessWord) => {
+
+    // stop the function if we finished game - gameOver
+    if (gameOver === true) {
+      return;
+    }
     guessWord = guessWord.toLowerCase();
     if (guessWord.length !== 5) {
       setMessage("Please enter a 5-letter word.");
@@ -41,10 +46,7 @@ function App() {
     }
 
 
-    // stop the function if attemps = 0
-    if (remainingAttempts === 0) {
-      return;
-    }
+
 
     // show empty message when the guessWord === 5
     setMessage("");
