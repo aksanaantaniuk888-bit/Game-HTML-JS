@@ -70,6 +70,13 @@ function App() {
     }
 
   };
+  // play again - call everything that we need for new game
+  const handlePlayAgain = () => {
+    setRemainingAttempts(maxAttempts);
+    setGuessHistory([]);
+    setMessage("");
+    setGameOver(false);
+  };
 
   return ( // what exactly display 
     <>
@@ -80,6 +87,7 @@ function App() {
       <p>{message}</p>
       <p>Attempts remaining: {remainingAttempts}</p>
       <h2> Guess History</h2>
+      {gameOver && <button onClick={handlePlayAgain}> Play Again </button>}
       {guessHistory.map((guess, index) => <p key={index}>{guess}</p>)}
     </>
   )
