@@ -31,6 +31,10 @@ function App() {
   // store game status 
   const [gameOver, setGameOver] = useState(false);
 
+  //store the game start time
+  // Store the game start time
+  const [startTime, setStartTime] = useState(() => new Date());
+
   // validation of guessWord 
   // toLoweCase, message if word !== 5 -> setMessage
   const handleGuess = (guessWord) => {
@@ -44,7 +48,12 @@ function App() {
       setMessage("Please enter a 5-letter word.");
       return;
     }
+    // calculate game duration
+    if (guessWord === secretWord || remainingAttempts - 1 === 0) {
+      const endTime = new Date();
+      const gameDuration = Math.floor((endTime - startTime) / 1000);
 
+    }
 
 
 
@@ -77,6 +86,7 @@ function App() {
     setGuessHistory([]);
     setMessage("");
     setGameOver(false);
+    setStartTime(new Date());
   };
 
   return ( // what exactly display 
